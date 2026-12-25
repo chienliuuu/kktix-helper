@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7eee5">
+<title>KKTIX 小幫手 ♡</title>
+<style>
+:root {
+  --bg:#f8f2ec;
+  --card:#fffdf9;
+  --brown:#765b4b;
+  --soft:#ead9ca;
+  --pink:#efd6d5;
+  --muted:#9a8577;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:20px 14px 40px;
+  background:var(--bg);
+  color:var(--brown);
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
+}
+main { max-width:650px; margin:auto; }
+header { text-align:center; padding:18px 8px 22px; }
+header .icon { font-size:34px; }
+h1 { font-size:25px; margin:8px 0 5px; }
+.subtitle { color:var(--muted); font-size:13px; }
+.card {
+  background:var(--card);
+  border:1px solid var(--soft);
+  border-radius:18px;
+  padding:18px;
+  margin:13px 0;
+  box-shadow:0 4px 14px #765b4b0b;
+}
+h2 { font-size:17px; margin:0 0 15px; }
+label {
+  display:block;
+  font-size:13px;
+  margin:12px 0 6px;
+  color:var(--muted);
+}
+input,select,textarea {
+  width:100%;
+  border:1px solid var(--soft);
+  background:#fffefa;
+  color:var(--brown);
+  border-radius:10px;
+  padding:12px;
+  font-size:15px;
+  outline:none;
+}
+textarea { min-height:65px; resize:vertical; }
+button {
+  border:0;
+  border-radius:12px;
+  padding:12px 15px;
+  background:var(--brown);
+  color:white;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+}
+button.secondary {
+  background:#f1e4da;
+  color:var(--brown);
+}
+button:active { opacity:.75; }
+.buttons { display:flex; gap:9px; flex-wrap:wrap; margin-top:14px; }
+.buttons button { flex:1; }
+.countdown {
+  text-align:center;
+  background:#f7ece7;
+  border-radius:14px;
+  padding:19px 8px;
+  margin-top:14px;
+}
+.countdown .time {
+  font-size:clamp(25px,7vw,39px);
+  font-weight:700;
+  letter-spacing:2px;
+  font-variant-numeric:tabular-nums;
+}
+.countdown .caption { font-size:12px; color:var(--muted); }
+.notice {
+  font-size:13px;
+  line-height:1.7;
+  color:var(--muted);
+  margin-top:12px;
+}
+.check {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid #f1e8e0;
+  font-size:14px;
+}
+.check input { width:18px; height:18px; accent-color:#a98270; }
+.check.done span { text-decoration:line-through; opacity:.5; }
+.status {
+  padding:12px;
+  border-radius:10px;
+  background:#f7eee5;
+  font-size:14px;
+  line-height:1.6;
+}
+footer { text-align:center; color:var(--muted); font-size:12px; padding:20px 0; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="icon">🎟️ ♡</div>
+  <h1>KKTIX 搶票小幫手</h1>
+  <div class="subtitle">把喜歡的活動，好好準備起來。</div>
+</header>
+
+<section class="card">
+  <h2>☁️ 活動基本資料</h2>
+  <label for="eventName">活動名稱</label>
+  <input id="eventName" placeholder="例如：演唱會名稱">
+
+  <label for="eventUrl">KKTIX 活動網址</label>
+  <input id="eventUrl" type="url" placeholder="https://kktix.com/...">
+
+  <label for="saleTime">開賣日期與時間</label>
+  <input id="saleTime" type="datetime-local">
+
+  <div class="countdown">
+    <div class="caption">距離開賣還有</div>
+    <div class="time" id="countdown">請設定時間</div>
+    <div class="caption" id="countdownCaption">記得確認活動資訊 ♡</div>
+  </div>
+
+  <div class="buttons">
+    <button id="saveBtn">保存活動資料</button>
+    <button class="secondary" id="openBtn">開啟活動頁</button>
+  </div>
+  <div class="notice">活動資料只保存在目前瀏覽器的本機儲存空間。請勿輸入密碼或信用卡資料。</div>
+</section>
+
+<section class="card">
+  <h2>🔔 開賣提醒</h2>
+  <div class="status" id="reminderStatus">提醒尚未啟用。</div>
+  <div class="buttons">
+    <button id="reminderBtn">啟用頁面提醒</button>
+    <button class="secondary" id="testBtn">測試提醒</button>
+  </div>
+  <div class="notice">
+    開賣前 30 分鐘、10 分鐘、1 分鐘會在頁面開啟時提醒。
+    若瀏覽器支援通知，按鈕會請求通知權限；仍無法保證背景通知。
+  </div>
+</section>
+
+<section class="card">
+  <h2>🎫 購票資料整理</h2>
+  <label for="ticketType">預計票種</label>
+  <input id="ticketType" placeholder="例如：VIP、搖滾區">
+
+  <label for="ticketQty">預計張數</label>
+  <select id="ticketQty">
+    <option value="1">1 張</option>
+    <option value="2">2 張</option>
+    <option value="3">3 張</option>
+    <option value="4">4 張</option>
+  </select>
+
+  <label for="budget">預算（每張）</label>
+  <input id="budget" type="number" min="0" placeholder="輸入預算">
+
+  <label for="notes">其他備註</label>
+  <textarea id="notes" placeholder="例如：希望的區域、注意事項"></textarea>
+
+  <div class="buttons">
+    <button id="copyBtn">複製購票資料</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>♡ 購票前檢查清單</h2>
+  <div id="checklist">
+    <label class="check"><input type="checkbox"><span>確認活動日期與場次</span></label>
+    <label class="check"><input type="checkbox"><span>確認票價及票種</span></label>
+    <label class="check"><input type="checkbox"><span>確認購票規則及張數限制</span></label>
+    <label class="check"><input type="checkbox"><span>確認官方帳號可以正常登入</span></label>
+    <label class="check"><input type="checkbox"><span>確認網路連線穩定</span></label>
+    <label class="check"><input type="checkbox"><span>確認付款方式及相關規定</span></label>
+    <label class="check"><input type="checkbox"><span>準備好活動頁面</span></label>
+  </div>
+  <div class="notice" id="checkProgress">完成 0 / 7 項</div>
+</section>
+
+<section class="card">
+  <h2>🧸 購票結果紀錄</h2>
+  <label for="orderStatus">目前狀態</label>
+  <select id="orderStatus">
+    <option>尚未開始</option>
+    <option>準備購票中</option>
+    <option>已進入購票流程</option>
+    <option>購票完成，待確認</option>
+    <option>未購票成功</option>
+  </select>
+  <label for="orderNote">紀錄備註</label>
+  <textarea id="orderNote" placeholder="記錄購票結果或需要確認的事項"></textarea>
+  <div class="buttons">
+    <button id="saveOrder">保存紀錄</button>
+  </div>
+  <div class="notice" id="orderSaved"></div>
+</section>
+
+<footer>Made with ♡ · KKTIX 小幫手</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fields = [
+  "eventName","eventUrl","saleTime","ticketType",
+  "ticketQty","budget","notes","orderStatus","orderNote"
+];
+let alerted = {};
+let timer = null;
+
+function getData() {
+  const data = {};
+  fields.forEach(id => data[id] = $(id).value);
+  return data;
+}
+
+function loadData() {
+  try {
+    const data = JSON.parse(localStorage.getItem("kktixHelperData") || "{}");
+    fields.forEach(id => {
+      if (data[id] !== undefined) $(id).value = data[id];
+    });
+    const checks = JSON.parse(localStorage.getItem("kktixChecks") || "[]");
+    document.querySelectorAll("#checklist input").forEach((el,i) => {
+      el.checked = !!checks[i];
+    });
+  } catch(e) {
+    console.warn("讀取資料失敗", e);
+  }
+  updateProgress();
+}
+
+function saveData() {
+  try {
+    localStorage.setItem("kktixHelperData", JSON.stringify(getData()));
+    $("reminderStatus").textContent = "活動資料已保存 ♡";
+  } catch(e) {
+    alert("保存失敗，請確認瀏覽器儲存空間。");
+  }
+}
+
+function updateCountdown() {
+  const value = $("saleTime").value;
+  if (!value) {
+    $("countdown").textContent = "請設定時間";
+    $("countdownCaption").textContent = "設定開賣日期後開始倒數";
+    return;
+  }
+
+  const target = new Date(value).getTime();
+  const diff = target - Date.now();
+
+  if (!Number.isFinite(target)) return;
+
+  if (diff <= 0) {
+    $("countdown").textContent = "開賣時間到了！";
+    $("countdownCaption").textContent = "請依照官方流程購票";
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff % 86400000 / 3600000);
+  const mins = Math.floor(diff % 3600000 / 60000);
+  const secs = Math.floor(diff % 60000 / 1000);
+
+  $("countdown").textContent =
+    `${days}天 ${String(hours).padStart(2,"0")}:` +
+    `${String(mins).padStart(2,"0")}:` +
+    `${String(secs).padStart(2,"0")}`;
+
+  $("countdownCaption").textContent = "時間以本機裝置時鐘為準";
+  checkReminders(diff);
+}
+
+function notify(message) {
+  $("reminderStatus").textContent = message;
+
+  if ("Notification" in window && Notification.permission === "granted") {
+    try {
+      new Notification("KKTIX 小幫手 ♡", { body:message });
+    } catch(e) {}
+  }
+  alert(message);
+}
+
+function checkReminders(diff) {
+  const minutes = [30,10,1];
+  minutes.forEach(m => {
+    const key = `${$("saleTime").value}-${m}`;
+    if (diff <= m * 60000 && diff > (m - 0.5) * 60000 && !alerted[key]) {
+      alerted[key] = true;
+      notify(`距離開賣約 ${m} 分鐘！記得確認活動頁面。`);
+    }
+  });
+}
+
+$("saveBtn").addEventListener("click", saveData);
+
+$("openBtn").addEventListener("click", () => {
+  const url = $("eventUrl").value.trim();
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:" ||
+        !(parsed.hostname === "kktix.com" || parsed.hostname.endsWith(".kktix.com"))) {
+      alert("請輸入有效的 KKTIX HTTPS 活動網址。");
+      return;
+    }
+    window.open(parsed.href, "_blank", "noopener");
+  } catch(e) {
+    alert("請先輸入正確的活動網址。");
+  }
+});
+
+$("reminderBtn").addEventListener("click", async () => {
+  if ("Notification" in window && Notification.permission === "default") {
+    try {
+      const result = await Notification.requestPermission();
+      $("reminderStatus").textContent =
+        result === "granted" ? "已允許通知；請保持頁面開啟。" : "未取得通知權限，將使用頁面提醒。";
+    } catch(e) {
+      $("reminderStatus").textContent = "無法取得通知權限，將使用頁面提醒。";
+    }
+  } else if ("Notification" in window && Notification.permission === "granted") {
+    $("reminderStatus").textContent = "通知權限已開啟；請保持頁面開啟。";
+  } else {
+    $("reminderStatus").textContent = "此瀏覽器不支援系統通知，請保持頁面開啟。";
+  }
+  if (!$("saleTime").value) alert("請先設定開賣日期與時間。");
+});
+
+$("testBtn").addEventListener("click", () => {
+  notify("這是一則測試提醒 ♡");
+});
+
+$("copyBtn").addEventListener("click", async () => {
+  const d = getData();
+  const text = [
+    `活動：${d.eventName}`,
+    `開賣時間：${d.saleTime}`,
+    `票種：${d.ticketType}`,
+    `張數：${d.ticketQty}`,
+    `每張預算：${d.budget}`,
+    `備註：${d.notes}`
+  ].join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("購票資料已複製！");
+  } catch(e) {
+    alert(text);
+  }
+});
+
+function updateProgress() {
+  const checks = [...document.querySelectorAll("#checklist input")];
+  const done = checks.filter(el => el.checked).length;
+  $("checkProgress").textContent = `完成 ${done} / ${checks.length} 項`;
+  checks.forEach(el => el.closest(".check").classList.toggle("done",el.checked));
+  try {
+    localStorage.setItem("kktixChecks",JSON.stringify(checks.map(el => el.checked)));
+  } catch(e) {}
+}
+
+document.querySelectorAll("#checklist input").forEach(el =>
+  el.addEventListener("change", updateProgress)
+);
+
+$("saveOrder").addEventListener("click", () => {
+  saveData();
+  $("orderSaved").textContent = "購票紀錄已保存 ♡";
+});
+
+$("saleTime").addEventListener("change", () => {
+  alerted = {};
+  updateCountdown();
+});
+
+loadData();
+updateCountdown();
+timer = setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
