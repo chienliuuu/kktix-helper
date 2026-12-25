@@ -3,396 +3,497 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7eee5">
-<title>KKTIX 小幫手 ♡</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8eee7">
+<title>TICKET HELPER 2.0</title>
 <style>
 :root {
-  --bg:#f8f2ec;
+  --bg:#f8f1eb;
   --card:#fffdf9;
-  --brown:#765b4b;
-  --soft:#ead9ca;
-  --pink:#efd6d5;
-  --muted:#9a8577;
+  --brown:#795d4d;
+  --muted:#a18b7c;
+  --pink:#efd9d7;
+  --line:#eadbd0;
+  --green:#819b83;
 }
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  padding:20px 14px 40px;
-  background:var(--bg);
-  color:var(--brown);
+*{box-sizing:border-box}
+body{
+  margin:0;padding:18px 14px 45px;
+  background:var(--bg);color:var(--brown);
   font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
 }
-main { max-width:650px; margin:auto; }
-header { text-align:center; padding:18px 8px 22px; }
-header .icon { font-size:34px; }
-h1 { font-size:25px; margin:8px 0 5px; }
-.subtitle { color:var(--muted); font-size:13px; }
-.card {
-  background:var(--card);
-  border:1px solid var(--soft);
-  border-radius:18px;
-  padding:18px;
-  margin:13px 0;
-  box-shadow:0 4px 14px #765b4b0b;
+main{max-width:700px;margin:auto}
+header{text-align:center;padding:18px 5px 24px}
+.logo{font-size:35px}
+h1{font-size:25px;letter-spacing:2px;margin:8px 0 4px}
+.subtitle{font-size:12px;color:var(--muted);letter-spacing:1px}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:19px;padding:17px;margin:13px 0;
+  box-shadow:0 4px 14px #795d4d0b;
 }
-h2 { font-size:17px; margin:0 0 15px; }
-label {
-  display:block;
-  font-size:13px;
-  margin:12px 0 6px;
-  color:var(--muted);
+h2{font-size:17px;margin:0 0 14px}
+h3{font-size:15px;margin:0}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input,select,textarea{
+  width:100%;padding:12px;border:1px solid var(--line);
+  border-radius:11px;background:#fffefa;color:var(--brown);
+  font-size:15px;outline:none;
 }
-input,select,textarea {
-  width:100%;
-  border:1px solid var(--soft);
-  background:#fffefa;
-  color:var(--brown);
-  border-radius:10px;
-  padding:12px;
-  font-size:15px;
-  outline:none;
+textarea{min-height:65px;resize:vertical}
+button{
+  border:0;border-radius:11px;padding:12px 15px;
+  background:var(--brown);color:white;font-size:14px;
+  font-weight:600;cursor:pointer;
 }
-textarea { min-height:65px; resize:vertical; }
-button {
-  border:0;
-  border-radius:12px;
-  padding:12px 15px;
-  background:var(--brown);
-  color:white;
-  font-size:14px;
-  font-weight:600;
-  cursor:pointer;
+button.secondary{background:#f0e4db;color:var(--brown)}
+button.danger{background:#f5e5e3;color:#a36f69}
+button:disabled{opacity:.5}
+.row{display:flex;gap:9px}
+.row>*{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{
+  text-align:center;background:#f7eee8;
+  padding:13px 5px;border-radius:13px;
 }
-button.secondary {
-  background:#f1e4da;
-  color:var(--brown);
+.stat strong{display:block;font-size:23px}
+.stat span{font-size:11px;color:var(--muted)}
+.event{
+  border:1px solid var(--line);border-radius:15px;
+  padding:14px;margin:11px 0;background:#fffefa;
 }
-button:active { opacity:.75; }
-.buttons { display:flex; gap:9px; flex-wrap:wrap; margin-top:14px; }
-.buttons button { flex:1; }
-.countdown {
-  text-align:center;
-  background:#f7ece7;
-  border-radius:14px;
-  padding:19px 8px;
-  margin-top:14px;
+.event-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.platform{
+  display:inline-block;padding:5px 9px;border-radius:20px;
+  background:#f3e8e0;font-size:11px;color:var(--brown);
+  margin:7px 0;
 }
-.countdown .time {
-  font-size:clamp(25px,7vw,39px);
-  font-weight:700;
-  letter-spacing:2px;
-  font-variant-numeric:tabular-nums;
+.timer{
+  text-align:center;background:#f8eee9;border-radius:12px;
+  padding:12px;margin:10px 0;font-variant-numeric:tabular-nums;
 }
-.countdown .caption { font-size:12px; color:var(--muted); }
-.notice {
-  font-size:13px;
-  line-height:1.7;
-  color:var(--muted);
-  margin-top:12px;
-}
-.check {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:10px 0;
-  border-bottom:1px solid #f1e8e0;
-  font-size:14px;
-}
-.check input { width:18px; height:18px; accent-color:#a98270; }
-.check.done span { text-decoration:line-through; opacity:.5; }
-.status {
-  padding:12px;
-  border-radius:10px;
-  background:#f7eee5;
-  font-size:14px;
-  line-height:1.6;
-}
-footer { text-align:center; color:var(--muted); font-size:12px; padding:20px 0; }
+.timer strong{font-size:23px;display:block;letter-spacing:1px}
+.timer span{font-size:11px;color:var(--muted)}
+.event-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.event-actions button{flex:1;padding:10px 8px;font-size:12px}
+.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:14px}
+.progress{font-size:12px;color:var(--muted);margin-top:9px}
+.check{display:flex;gap:9px;align-items:center;padding:9px 0}
+.check input{width:18px;height:18px;accent-color:#a98270}
+footer{text-align:center;font-size:11px;color:var(--muted);padding:20px}
 </style>
 </head>
+
 <body>
 <main>
 <header>
-  <div class="icon">🎟️ ♡</div>
-  <h1>KKTIX 搶票小幫手</h1>
-  <div class="subtitle">把喜歡的活動，好好準備起來。</div>
+  <div class="logo">🎟️ ♡</div>
+  <h1>TICKET HELPER</h1>
+  <div class="subtitle">ALL PLATFORM TICKET ASSISTANT · VERSION 2.0</div>
 </header>
 
 <section class="card">
-  <h2>☁️ 活動基本資料</h2>
-  <label for="eventName">活動名稱</label>
-  <input id="eventName" placeholder="例如：演唱會名稱">
+  <h2>☁️ 我的搶票總覽</h2>
+  <div class="stats">
+    <div class="stat"><strong id="total">0</strong><span>全部活動</span></div>
+    <div class="stat"><strong id="upcoming">0</strong><span>尚未開賣</span></div>
+    <div class="stat"><strong id="finished">0</strong><span>已開賣</span></div>
+  </div>
+  <p class="small">每一場活動都有獨立倒數，方便管理不同平台的售票時間。</p>
+</section>
 
-  <label for="eventUrl">KKTIX 活動網址</label>
-  <input id="eventUrl" type="url" placeholder="https://kktix.com/...">
+<section class="card">
+  <div class="row" style="align-items:center">
+    <h2 style="margin:0;flex:1">♡ 活動清單</h2>
+    <button id="addBtn">＋ 新增活動</button>
+  </div>
+  <div id="eventList"></div>
+</section>
 
-  <label for="saleTime">開賣日期與時間</label>
+<section class="card hidden" id="editor">
+  <h2 id="editorTitle">🎫 新增活動</h2>
+  <input type="hidden" id="editId">
+
+  <label>活動名稱 *</label>
+  <input id="name" placeholder="例如：演唱會名稱">
+
+  <label>售票平台 *</label>
+  <select id="platform">
+    <option value="KKTIX">KKTIX</option>
+    <option value="拓元售票">拓元售票</option>
+    <option value="ibon">ibon</option>
+    <option value="FamiTicket">FamiTicket</option>
+    <option value="Ticket Plus">Ticket Plus</option>
+    <option value="OPENTIX">OPENTIX</option>
+    <option value="其他">其他平台／自訂網站</option>
+  </select>
+
+  <div id="customPlatformBox" class="hidden">
+    <label>自訂平台名稱</label>
+    <input id="customPlatform" placeholder="輸入平台名稱">
+  </div>
+
+  <label>售票活動網址 *</label>
+  <input id="url" type="url" placeholder="https://...">
+
+  <label>開賣日期與時間 *</label>
   <input id="saleTime" type="datetime-local">
 
-  <div class="countdown">
-    <div class="caption">距離開賣還有</div>
-    <div class="time" id="countdown">請設定時間</div>
-    <div class="caption" id="countdownCaption">記得確認活動資訊 ♡</div>
+  <div class="grid">
+    <div>
+      <label>預計票種</label>
+      <input id="ticket" placeholder="例如：VIP">
+    </div>
+    <div>
+      <label>預計張數</label>
+      <select id="quantity">
+        <option>1</option><option>2</option>
+        <option>3</option><option>4</option>
+      </select>
+    </div>
   </div>
 
-  <div class="buttons">
-    <button id="saveBtn">保存活動資料</button>
-    <button class="secondary" id="openBtn">開啟活動頁</button>
-  </div>
-  <div class="notice">活動資料只保存在目前瀏覽器的本機儲存空間。請勿輸入密碼或信用卡資料。</div>
-</section>
+  <label>每張預算（元）</label>
+  <input id="budget" type="number" min="0" placeholder="例如：5800">
 
-<section class="card">
-  <h2>🔔 開賣提醒</h2>
-  <div class="status" id="reminderStatus">提醒尚未啟用。</div>
-  <div class="buttons">
-    <button id="reminderBtn">啟用頁面提醒</button>
-    <button class="secondary" id="testBtn">測試提醒</button>
-  </div>
-  <div class="notice">
-    開賣前 30 分鐘、10 分鐘、1 分鐘會在頁面開啟時提醒。
-    若瀏覽器支援通知，按鈕會請求通知權限；仍無法保證背景通知。
-  </div>
-</section>
+  <label>備註</label>
+  <textarea id="notes" placeholder="場次、座位需求、注意事項"></textarea>
 
-<section class="card">
-  <h2>🎫 購票資料整理</h2>
-  <label for="ticketType">預計票種</label>
-  <input id="ticketType" placeholder="例如：VIP、搖滾區">
-
-  <label for="ticketQty">預計張數</label>
-  <select id="ticketQty">
-    <option value="1">1 張</option>
-    <option value="2">2 張</option>
-    <option value="3">3 張</option>
-    <option value="4">4 張</option>
-  </select>
-
-  <label for="budget">預算（每張）</label>
-  <input id="budget" type="number" min="0" placeholder="輸入預算">
-
-  <label for="notes">其他備註</label>
-  <textarea id="notes" placeholder="例如：希望的區域、注意事項"></textarea>
-
-  <div class="buttons">
-    <button id="copyBtn">複製購票資料</button>
-  </div>
-</section>
-
-<section class="card">
-  <h2>♡ 購票前檢查清單</h2>
-  <div id="checklist">
-    <label class="check"><input type="checkbox"><span>確認活動日期與場次</span></label>
-    <label class="check"><input type="checkbox"><span>確認票價及票種</span></label>
-    <label class="check"><input type="checkbox"><span>確認購票規則及張數限制</span></label>
-    <label class="check"><input type="checkbox"><span>確認官方帳號可以正常登入</span></label>
-    <label class="check"><input type="checkbox"><span>確認網路連線穩定</span></label>
-    <label class="check"><input type="checkbox"><span>確認付款方式及相關規定</span></label>
-    <label class="check"><input type="checkbox"><span>準備好活動頁面</span></label>
-  </div>
-  <div class="notice" id="checkProgress">完成 0 / 7 項</div>
-</section>
-
-<section class="card">
-  <h2>🧸 購票結果紀錄</h2>
-  <label for="orderStatus">目前狀態</label>
-  <select id="orderStatus">
+  <label>購票狀態</label>
+  <select id="status">
     <option>尚未開始</option>
-    <option>準備購票中</option>
-    <option>已進入購票流程</option>
-    <option>購票完成，待確認</option>
+    <option>準備中</option>
+    <option>購票流程中</option>
+    <option>已購票成功</option>
     <option>未購票成功</option>
   </select>
-  <label for="orderNote">紀錄備註</label>
-  <textarea id="orderNote" placeholder="記錄購票結果或需要確認的事項"></textarea>
-  <div class="buttons">
-    <button id="saveOrder">保存紀錄</button>
+
+  <div class="row" style="margin-top:16px">
+    <button id="saveEvent">保存活動</button>
+    <button class="secondary" id="cancelEdit">取消</button>
   </div>
-  <div class="notice" id="orderSaved"></div>
+  <p class="small">＊為必填欄位。活動資料保存在目前瀏覽器中。</p>
 </section>
 
-<footer>Made with ♡ · KKTIX 小幫手</footer>
+<section class="card">
+  <h2>🔔 提醒設定</h2>
+  <div class="check">
+    <input type="checkbox" id="r30" checked>
+    <span>開賣前 30 分鐘</span>
+  </div>
+  <div class="check">
+    <input type="checkbox" id="r10" checked>
+    <span>開賣前 10 分鐘</span>
+  </div>
+  <div class="check">
+    <input type="checkbox" id="r1" checked>
+    <span>開賣前 1 分鐘</span>
+  </div>
+  <button id="permissionBtn" class="secondary">啟用通知權限</button>
+  <p class="small" id="permissionInfo">
+    提醒需要保持此網頁開啟。Safari 背景執行或關閉網頁時，無法保證提醒送達。
+  </p>
+</section>
+
+<section class="card">
+  <h2>☑️ 通用購票檢查清單</h2>
+  <div id="checklist">
+    <label class="check"><input type="checkbox">確認活動日期與場次</label>
+    <label class="check"><input type="checkbox">確認票價與票種</label>
+    <label class="check"><input type="checkbox">閱讀官方購票規則</label>
+    <label class="check"><input type="checkbox">確認官方帳號登入狀態</label>
+    <label class="check"><input type="checkbox">確認網路連線</label>
+    <label class="check"><input type="checkbox">確認官方付款方式</label>
+    <label class="check"><input type="checkbox">準備好活動頁面</label>
+  </div>
+  <div class="progress" id="checkProgress">完成 0 / 7 項</div>
+</section>
+
+<footer>
+  Made with ♡ · TICKET HELPER 2.0<br>
+  請遵守各售票平台的官方購票規則。
+</footer>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
-const fields = [
-  "eventName","eventUrl","saleTime","ticketType",
-  "ticketQty","budget","notes","orderStatus","orderNote"
-];
-let alerted = {};
-let timer = null;
+const STORAGE = "ticketHelperV2Events";
+let events = [];
+let notified = {};
+let checks = [];
 
-function getData() {
-  const data = {};
-  fields.forEach(id => data[id] = $(id).value);
-  return data;
-}
-
-function loadData() {
+function load() {
   try {
-    const data = JSON.parse(localStorage.getItem("kktixHelperData") || "{}");
-    fields.forEach(id => {
-      if (data[id] !== undefined) $(id).value = data[id];
-    });
-    const checks = JSON.parse(localStorage.getItem("kktixChecks") || "[]");
-    document.querySelectorAll("#checklist input").forEach((el,i) => {
-      el.checked = !!checks[i];
-    });
+    events = JSON.parse(localStorage.getItem(STORAGE) || "[]");
+    checks = JSON.parse(localStorage.getItem("ticketHelperV2Checks") || "[]");
   } catch(e) {
-    console.warn("讀取資料失敗", e);
+    events = [];
+    checks = [];
   }
-  updateProgress();
+  document.querySelectorAll("#checklist input").forEach((el,i) => {
+    el.checked = !!checks[i];
+  });
+  render();
+  updateChecks();
 }
 
-function saveData() {
+function persist() {
+  localStorage.setItem(STORAGE, JSON.stringify(events));
+}
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function validUrl(value) {
   try {
-    localStorage.setItem("kktixHelperData", JSON.stringify(getData()));
-    $("reminderStatus").textContent = "活動資料已保存 ♡";
-  } catch(e) {
-    alert("保存失敗，請確認瀏覽器儲存空間。");
-  }
+    const u = new URL(value);
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch(e) { return false; }
 }
 
-function updateCountdown() {
-  const value = $("saleTime").value;
-  if (!value) {
-    $("countdown").textContent = "請設定時間";
-    $("countdownCaption").textContent = "設定開賣日期後開始倒數";
+function countdown(date) {
+  const diff = new Date(date).getTime() - Date.now();
+  if (!Number.isFinite(diff)) return "尚未設定時間";
+  if (diff <= 0) return "開賣時間已到";
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff % 86400000 / 3600000);
+  const m = Math.floor(diff % 3600000 / 60000);
+  const s = Math.floor(diff % 60000 / 1000);
+  return `${d}天 ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function render() {
+  const list = $("eventList");
+  const now = Date.now();
+  const sorted = [...events].sort((a,b) => new Date(a.saleTime)-new Date(b.saleTime));
+  $("total").textContent = events.length;
+  $("upcoming").textContent = events.filter(e => new Date(e.saleTime)>now).length;
+  $("finished").textContent = events.filter(e => new Date(e.saleTime)<=now).length;
+
+  if (!sorted.length) {
+    list.innerHTML = '<div class="empty">目前還沒有活動 ♡<br>點擊「新增活動」開始建立第一場吧！</div>';
     return;
   }
 
-  const target = new Date(value).getTime();
-  const diff = target - Date.now();
-
-  if (!Number.isFinite(target)) return;
-
-  if (diff <= 0) {
-    $("countdown").textContent = "開賣時間到了！";
-    $("countdownCaption").textContent = "請依照官方流程購票";
-    return;
-  }
-
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor(diff % 86400000 / 3600000);
-  const mins = Math.floor(diff % 3600000 / 60000);
-  const secs = Math.floor(diff % 60000 / 1000);
-
-  $("countdown").textContent =
-    `${days}天 ${String(hours).padStart(2,"0")}:` +
-    `${String(mins).padStart(2,"0")}:` +
-    `${String(secs).padStart(2,"0")}`;
-
-  $("countdownCaption").textContent = "時間以本機裝置時鐘為準";
-  checkReminders(diff);
+  list.innerHTML = sorted.map(e => {
+    const time = new Date(e.saleTime);
+    const dateText = Number.isNaN(time.getTime()) ? "時間未設定" : time.toLocaleString("zh-TW");
+    return `
+    <div class="event">
+      <div class="event-top">
+        <div><h3>${esc(e.name)}</h3><span class="platform">${esc(e.platform)}</span></div>
+        <span class="small">${esc(e.status)}</span>
+      </div>
+      <div class="small">📅 ${esc(dateText)}</div>
+      <div class="timer">
+        <span>距離開賣</span>
+        <strong data-countdown="${esc(e.id)}">${countdown(e.saleTime)}</strong>
+      </div>
+      <div class="small">
+        票種：${esc(e.ticket || "未設定")}　
+        張數：${esc(e.quantity || "1")} 張<br>
+        預算：${e.budget ? esc(e.budget)+" 元／張" : "未設定"}
+      </div>
+      <div class="event-actions">
+        <button data-open="${esc(e.id)}">開啟活動頁</button>
+        <button class="secondary" data-copy="${esc(e.id)}">複製資料</button>
+        <button class="secondary" data-edit="${esc(e.id)}">編輯</button>
+        <button class="danger" data-delete="${esc(e.id)}">刪除</button>
+      </div>
+    </div>`;
+  }).join("");
 }
 
-function notify(message) {
-  $("reminderStatus").textContent = message;
+function clearEditor() {
+  ["editId","name","url","saleTime","ticket","budget","notes","customPlatform"].forEach(id => $(id).value="");
+  $("platform").value = "KKTIX";
+  $("quantity").value = "1";
+  $("status").value = "尚未開始";
+  $("customPlatformBox").classList.add("hidden");
+  $("editorTitle").textContent = "🎫 新增活動";
+}
 
+function showEditor(e) {
+  $("editor").classList.remove("hidden");
+  if (!e) {
+    clearEditor();
+  } else {
+    $("editorTitle").textContent = "✏️ 編輯活動";
+    $("editId").value = e.id;
+    $("name").value = e.name;
+    $("url").value = e.url;
+    $("saleTime").value = e.saleTime;
+    $("ticket").value = e.ticket || "";
+    $("quantity").value = e.quantity || "1";
+    $("budget").value = e.budget || "";
+    $("notes").value = e.notes || "";
+    $("status").value = e.status || "尚未開始";
+
+    const standard = ["KKTIX","拓元售票","ibon","FamiTicket","Ticket Plus","OPENTIX"];
+    if (standard.includes(e.platform)) {
+      $("platform").value = e.platform;
+      $("customPlatformBox").classList.add("hidden");
+    } else {
+      $("platform").value = "其他";
+      $("customPlatform").value = e.platform;
+      $("customPlatformBox").classList.remove("hidden");
+    }
+  }
+  $("editor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("platform").addEventListener("change", () => {
+  $("customPlatformBox").classList.toggle("hidden",$("platform").value !== "其他");
+});
+
+$("addBtn").addEventListener("click", () => showEditor(null));
+$("cancelEdit").addEventListener("click", () => {
+  $("editor").classList.add("hidden");
+  clearEditor();
+});
+
+$("saveEvent").addEventListener("click", () => {
+  const name = $("name").value.trim();
+  const url = $("url").value.trim();
+  const saleTime = $("saleTime").value;
+  let platform = $("platform").value;
+  if (platform === "其他") platform = $("customPlatform").value.trim();
+
+  if (!name || !url || !saleTime || !platform) {
+    alert("請填寫活動名稱、平台、網址及開賣時間。");
+    return;
+  }
+  if (!validUrl(url)) {
+    alert("請輸入有效的 HTTP 或 HTTPS 活動網址。");
+    return;
+  }
+  const id = $("editId").value || String(Date.now()) + Math.random().toString(16).slice(2);
+  const old = events.find(e => e.id === id);
+  const item = {
+    id,name,url,platform,saleTime,
+    ticket:$("ticket").value.trim(),
+    quantity:$("quantity").value,
+    budget:$("budget").value,
+    notes:$("notes").value.trim(),
+    status:$("status").value
+  };
+  events = old ? events.map(e => e.id===id ? item : e) : [...events,item];
+  persist();
+  $("editor").classList.add("hidden");
+  clearEditor();
+  render();
+  alert("活動已保存 ♡");
+});
+
+$("eventList").addEventListener("click", async ev => {
+  const btn = ev.target.closest("button");
+  if (!btn) return;
+  const e = events.find(x => x.id === Object.keys(btn.dataset).map(k => btn.dataset[k])[0]);
+  if (btn.dataset.open) {
+    const item = events.find(x => x.id === btn.dataset.open);
+    if (item) window.open(item.url,"_blank","noopener");
+  }
+  if (btn.dataset.edit) showEditor(events.find(x => x.id === btn.dataset.edit));
+  if (btn.dataset.delete) {
+    const item = events.find(x => x.id === btn.dataset.delete);
+    if (item && confirm(`確定刪除「${item.name}」嗎？`)) {
+      events = events.filter(x => x.id !== item.id);
+      persist();
+      render();
+    }
+  }
+  if (btn.dataset.copy) {
+    const item = events.find(x => x.id === btn.dataset.copy);
+    if (item) {
+      const text = [
+        `活動：${item.name}`,
+        `平台：${item.platform}`,
+        `網址：${item.url}`,
+        `開賣時間：${item.saleTime}`,
+        `票種：${item.ticket}`,
+        `張數：${item.quantity}`,
+        `預算：${item.budget}`,
+        `備註：${item.notes}`
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("活動資料已複製！");
+      } catch(e) {
+        prompt("請複製以下資料：",text);
+      }
+    }
+  }
+});
+
+function reminder(minutes) {
+  const options = [
+    ["r30",30],["r10",10],["r1",1]
+  ];
+  return options.some(([id,m]) => m===minutes && $(id).checked);
+}
+
+function sendReminder(e,m) {
+  const key = e.id + "-" + e.saleTime + "-" + m;
+  if (notified[key]) return;
+  notified[key] = true;
+  const message = `${e.name} 距離開賣約 ${m} 分鐘！`;
   if ("Notification" in window && Notification.permission === "granted") {
-    try {
-      new Notification("KKTIX 小幫手 ♡", { body:message });
-    } catch(e) {}
+    try { new Notification("TICKET HELPER ♡",{body:message}); }
+    catch(err) {}
   }
   alert(message);
 }
 
-function checkReminders(diff) {
-  const minutes = [30,10,1];
-  minutes.forEach(m => {
-    const key = `${$("saleTime").value}-${m}`;
-    if (diff <= m * 60000 && diff > (m - 0.5) * 60000 && !alerted[key]) {
-      alerted[key] = true;
-      notify(`距離開賣約 ${m} 分鐘！記得確認活動頁面。`);
-    }
+function tick() {
+  const now = Date.now();
+  events.forEach(e => {
+    const el = document.querySelector(`[data-countdown="${e.id}"]`);
+    if (el) el.textContent = countdown(e.saleTime);
+    const diff = new Date(e.saleTime).getTime()-now;
+    if (!Number.isFinite(diff) || diff <= 0) return;
+    [[30,1800000],[10,600000],[1,60000]].forEach(([m,ms]) => {
+      if (reminder(m) && diff <= ms && diff > ms-1000) sendReminder(e,m);
+    });
   });
+  const oldKeys = Object.keys(notified);
+  if (oldKeys.length > 500) notified = {};
 }
 
-$("saveBtn").addEventListener("click", saveData);
-
-$("openBtn").addEventListener("click", () => {
-  const url = $("eventUrl").value.trim();
+$("permissionBtn").addEventListener("click", async () => {
+  if (!("Notification" in window)) {
+    $("permissionInfo").textContent = "目前瀏覽器不支援系統通知，頁面內提醒仍可使用。";
+    return;
+  }
   try {
-    const parsed = new URL(url);
-    if (parsed.protocol !== "https:" ||
-        !(parsed.hostname === "kktix.com" || parsed.hostname.endsWith(".kktix.com"))) {
-      alert("請輸入有效的 KKTIX HTTPS 活動網址。");
-      return;
-    }
-    window.open(parsed.href, "_blank", "noopener");
+    const result = await Notification.requestPermission();
+    $("permissionInfo").textContent =
+      result === "granted" ? "通知權限已允許。請保持頁面開啟以接收提醒。" :
+      "尚未允許通知，頁面內提醒仍可使用。";
   } catch(e) {
-    alert("請先輸入正確的活動網址。");
+    $("permissionInfo").textContent = "無法取得通知權限，請檢查瀏覽器設定。";
   }
 });
-
-$("reminderBtn").addEventListener("click", async () => {
-  if ("Notification" in window && Notification.permission === "default") {
-    try {
-      const result = await Notification.requestPermission();
-      $("reminderStatus").textContent =
-        result === "granted" ? "已允許通知；請保持頁面開啟。" : "未取得通知權限，將使用頁面提醒。";
-    } catch(e) {
-      $("reminderStatus").textContent = "無法取得通知權限，將使用頁面提醒。";
-    }
-  } else if ("Notification" in window && Notification.permission === "granted") {
-    $("reminderStatus").textContent = "通知權限已開啟；請保持頁面開啟。";
-  } else {
-    $("reminderStatus").textContent = "此瀏覽器不支援系統通知，請保持頁面開啟。";
-  }
-  if (!$("saleTime").value) alert("請先設定開賣日期與時間。");
-});
-
-$("testBtn").addEventListener("click", () => {
-  notify("這是一則測試提醒 ♡");
-});
-
-$("copyBtn").addEventListener("click", async () => {
-  const d = getData();
-  const text = [
-    `活動：${d.eventName}`,
-    `開賣時間：${d.saleTime}`,
-    `票種：${d.ticketType}`,
-    `張數：${d.ticketQty}`,
-    `每張預算：${d.budget}`,
-    `備註：${d.notes}`
-  ].join("\n");
-  try {
-    await navigator.clipboard.writeText(text);
-    alert("購票資料已複製！");
-  } catch(e) {
-    alert(text);
-  }
-});
-
-function updateProgress() {
-  const checks = [...document.querySelectorAll("#checklist input")];
-  const done = checks.filter(el => el.checked).length;
-  $("checkProgress").textContent = `完成 ${done} / ${checks.length} 項`;
-  checks.forEach(el => el.closest(".check").classList.toggle("done",el.checked));
-  try {
-    localStorage.setItem("kktixChecks",JSON.stringify(checks.map(el => el.checked)));
-  } catch(e) {}
-}
 
 document.querySelectorAll("#checklist input").forEach(el =>
-  el.addEventListener("change", updateProgress)
+  el.addEventListener("change",updateChecks)
 );
 
-$("saveOrder").addEventListener("click", () => {
-  saveData();
-  $("orderSaved").textContent = "購票紀錄已保存 ♡";
-});
+function updateChecks() {
+  const list = [...document.querySelectorAll("#checklist input")];
+  const done = list.filter(x => x.checked).length;
+  $("checkProgress").textContent = `完成 ${done} / ${list.length} 項`;
+  localStorage.setItem("ticketHelperV2Checks",JSON.stringify(list.map(x=>x.checked)));
+}
 
-$("saleTime").addEventListener("change", () => {
-  alerted = {};
-  updateCountdown();
-});
-
-loadData();
-updateCountdown();
-timer = setInterval(updateCountdown,1000);
+load();
+tick();
+setInterval(tick,1000);
 </script>
 </body>
 </html>
